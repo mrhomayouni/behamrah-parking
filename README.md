@@ -10,6 +10,8 @@
 
 سایت به‌صورت خودکار از شاخهٔ `master` منتشر می‌شود. در تنظیمات مخزن، از بخش **Settings → Pages → Build and deployment**، گزینهٔ **GitHub Actions** را به‌عنوان منبع انتشار انتخاب کنید.
 
+نشانی سایت: https://mrhomayouni.github.io/behamrah-parking/
+
 ## اجرا
 
 ```sh
