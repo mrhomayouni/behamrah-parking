@@ -1,3 +1,6 @@
 import { defineConfig } from 'vite';
 
-export default defineConfig({ esbuild: { jsx: 'automatic' } });
+export default defineConfig({
+  base: '/behamrah-parking/',
+  esbuild: { jsx: 'automatic' },
+});

@@ -9,11 +9,11 @@ const formatPrice = value => toPersianDigits(String(value).replace(/[۰-۹٠-٩]
 const iconMap = {
   plus: PlusIcon, pin: MapPinIcon, car: TruckIcon, clock: ClockIcon, receipt: ReceiptPercentIcon,
   garage: BuildingOffice2Icon, user: UserIcon, home: HomeIcon, card: CreditCardIcon,
-  arrow: ArrowRightIcon, back: ArrowLeftIcon, check: CheckIcon, close: XMarkIcon,
+  arrow: ArrowLeftIcon, back: ArrowLeftIcon, check: CheckIcon, close: XMarkIcon,
 };
 
 function Icon({ name, size = 22, className = '' }) {
-  const IconComponent = iconMap[name] ?? MapPin;
+  const IconComponent = iconMap[name] ?? MapPinIcon;
   return <IconComponent width={size} height={size} strokeWidth={1.8} className={className} aria-hidden="true" />;
 }
 
@@ -41,7 +41,7 @@ function StatusBar() {
 function Header({ title, subtitle, compact = false, onAction }) {
   return <header className={`app-header ${compact ? 'compact' : ''}`}>
     <StatusBar />
-    <img className="brand-logo" src="/brand-logo.png" alt="با پارکینگ" />
+    <img className="brand-logo" src={`${import.meta.env.BASE_URL}brand-logo.png`} alt="با پارکینگ" />
     {compact && <button className="header-action" aria-label="بازگشت" onClick={onAction}><Icon name="back" /></button>}
     <div className="header-copy"><h1>{title}</h1><p>{subtitle}</p></div>
   </header>;
@@ -152,7 +152,7 @@ function RentPage({ onBack }) {
 }
 
 function currentPage() {
-  const path = window.location.pathname.replace(/\/+$/, '');
+  const path = window.location.hash.slice(1).replace(/\/+$/, '');
   if (path === '/rent') return 'rent';
   if (path === '/app') return 'home';
   return 'landing';
@@ -166,7 +166,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', syncPage);
   }, []);
   function navigate(nextPage) {
-    window.history.pushState({}, '', nextPage === 'rent' ? '/rent' : nextPage === 'home' ? '/app' : '/');
+    const route = nextPage === 'rent' ? '/rent' : nextPage === 'home' ? '/app' : '/';
+    window.history.pushState({}, '', `${import.meta.env.BASE_URL}#${route}`);
     setPage(nextPage);
   }
   useEffect(() => { document.title = page === 'landing' ? 'باپارکینگ | پارک کردن، به همین راحتی' : page === 'rent' ? 'اجاره پارکینگ | باپارکینگ' : 'باپارکینگ'; }, [page]);
