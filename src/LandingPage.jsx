@@ -4,7 +4,7 @@ export default function LandingPage({ onOpenApp, onRent }) {
   const baseUrl = import.meta.env.BASE_URL;
   return <div className="landing" dir="rtl">
     <nav className="landing-nav">
-      <a className="landing-brand" href={baseUrl} aria-label="باپارکینگ، صفحهٔ اصلی"><img src={`${baseUrl}brand-logo-v2.png`} alt="لوگوی باپارکینگ"/></a>
+      <a className="landing-brand" href={baseUrl} aria-label="باپارکینگ، صفحهٔ اصلی"><img src={`${baseUrl}brand-logo-v3.png`} alt="لوگوی باپارکینگ"/></a>
       <div className="landing-links"><a href="#services">خدمات ما</a><a href="#how">چطور کار می‌کند؟</a><a href="#owners">برای مالکان</a></div>
       <button className="nav-cta" onClick={onOpenApp}>ورود به برنامه <ArrowLeftIcon/></button>
     </nav>
@@ -43,6 +43,6 @@ export default function LandingPage({ onOpenApp, onRent }) {
 
       <section className="closing-cta"><div className="closing-orb orb-left"/><div className="closing-orb orb-right"/><div className="closing-content"><span><SparklesIcon/> شهر جای بهتری برای توقف می‌شود</span><h2>جای پارک بعدی‌ات،<br/>شاید همین نزدیکی باشد.</h2><p>باپارکینگ را باز کن و راه ساده‌تر را تجربه کن.</p><button onClick={onOpenApp}>شروع کن <ArrowLeftIcon/></button></div><div className="closing-road"><div className="closing-car"><TruckIcon/></div><span className="road-dash"/></div></section>
     </main>
-    <footer className="landing-footer"><a className="landing-brand" href={baseUrl}><img src={`${baseUrl}brand-logo-v2.png`} alt="لوگوی باپارکینگ"/></a><span>یک توقف بهتر، برای شهری روان‌تر.</span><div><a href="#services">خدمات</a><a href="#how">راهنما</a><button onClick={onOpenApp}>ورود به برنامه <ArrowUpLeftIcon/></button></div><small>© باپارکینگ</small></footer>
+    <footer className="landing-footer"><a className="landing-brand" href={baseUrl}><img src={`${baseUrl}brand-logo-v3.png`} alt="لوگوی باپارکینگ"/></a><span>یک توقف بهتر، برای شهری روان‌تر.</span><div><a href="#services">خدمات</a><a href="#how">راهنما</a><button onClick={onOpenApp}>ورود به برنامه <ArrowUpLeftIcon/></button></div><small>© باپارکینگ</small></footer>
   </div>;
 }
