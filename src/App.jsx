@@ -43,7 +43,7 @@ function StatusBar() {
 function Header({ title, subtitle, compact = false, onAction }) {
   return <header className={`app-header ${compact ? 'compact' : ''}`}>
     <StatusBar />
-    <img className="brand-logo" src={`${import.meta.env.BASE_URL}brand-logo.png`} alt="با پارکینگ" />
+    <img className="brand-logo" src={`${import.meta.env.BASE_URL}brand-logo-v2.png`} alt="با پارکینگ" />
     {compact && <button className="header-action" aria-label="بازگشت" onClick={onAction}><Icon name="back" /></button>}
     <div className="header-copy"><h1>{title}</h1><p>{subtitle}</p></div>
   </header>;
