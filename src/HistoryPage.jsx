@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import { CalendarDaysIcon, ClockIcon, MapPinIcon } from '@heroicons/react/24/outline';
 import './history.css';
 
@@ -10,16 +9,7 @@ const parkingRecords = [
   { id: 'p-05', date: 'دوشنبه، ۱۹ خرداد', from: '۱۶:۰۰', to: '۱۸:۰۰', place: 'خیابان فاطمی، کوچهٔ پروین', price: '۱۰۵٬۰۰۰', status: 'done', statusLabel: 'پایان‌یافته' },
 ];
 
-const filters = [
-  { id: 'all', label: 'همهٔ پارک‌ها' },
-  { id: 'active', label: 'در حال استفاده' },
-  { id: 'done', label: 'پایان‌یافته' },
-];
-
 export default function HistoryPage() {
-  const [filter, setFilter] = useState('all');
-  const visibleRecords = useMemo(() => filter === 'all' ? parkingRecords : parkingRecords.filter(record => record.status === filter), [filter]);
-
   return <main className="parking-history">
     <section className="history-overview">
       <div className="history-heading"><span>همه‌چیز یک‌جا</span><h2>پارک‌های من</h2><p>جزئیات رزروها و هزینهٔ هر توقف را ببین.</p></div>
@@ -31,12 +21,8 @@ export default function HistoryPage() {
       </div>
     </section>
 
-    <div className="history-filters" role="tablist" aria-label="فیلتر سوابق پارک">
-      {filters.map(item => <button key={item.id} type="button" role="tab" aria-selected={filter === item.id} className={filter === item.id ? 'selected' : ''} onClick={() => setFilter(item.id)}>{item.label}</button>)}
-    </div>
-
     <section className="history-list" aria-label="فهرست رزروها">
-      {visibleRecords.map(record => <article className={`history-card ${record.status}`} key={record.id}>
+      {parkingRecords.map(record => <article className={`history-card ${record.status}`} key={record.id}>
         <div className="history-card-top">
           <div className="history-date"><CalendarDaysIcon /><span>{record.date}</span></div>
           <span className={`history-status ${record.status}`}>{record.statusLabel}</span>
@@ -50,7 +36,6 @@ export default function HistoryPage() {
           <div className="history-price"><span>هزینه</span><strong>{record.price} <small>ریال</small></strong></div>
         </div>
       </article>)}
-      {visibleRecords.length === 0 && <p className="history-empty">پارکی در این دسته پیدا نشد.</p>}
     </section>
     <p className="history-demo-note">نمونهٔ نمایشی سوابق پارک</p>
   </main>;
