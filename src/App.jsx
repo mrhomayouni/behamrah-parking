@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeftIcon, ArrowRightIcon, BuildingOffice2Icon, CheckIcon, ClockIcon, CreditCardIcon, HomeIcon, MapPinIcon, PlusIcon, ReceiptPercentIcon, TruckIcon, UserIcon, XMarkIcon } from '@heroicons/react/24/outline';
+import { ArrowLeftIcon, ArrowRightIcon, BuildingOffice2Icon, CheckIcon, ClockIcon, CreditCardIcon, HomeIcon, MapPinIcon, PlusIcon, ReceiptPercentIcon, SparklesIcon, TruckIcon, UserIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import LandingPage from './LandingPage.jsx';
 import * as L from 'leaflet';
 import RentPage from './RentPage.jsx';
 import FindPage from './FindPage.jsx';
 import HistoryPage from './HistoryPage.jsx';
+import ProfilePage from './ProfilePage.jsx';
 
 const toPersianDigits = value => String(value).replace(/[0-9]/g, digit => '۰۱۲۳۴۵۶۷۸۹'[digit]);
 const formatPrice = value => toPersianDigits(String(value).replace(/[۰-۹٠-٩]/g, digit => { const fa = '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit); return String(fa >= 0 ? fa : '٠١٢٣٤٥٦٧٨٩'.indexOf(digit)); }).replace(/[^0-9]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ','));
@@ -37,30 +38,32 @@ function MapPicker({ center, onCenterChange }) {
   return <div ref={element} className="map-canvas" aria-label="نقشهٔ انتخاب موقعیت" />;
 }
 
-function StatusBar() {
-  return <div className="status"><span>۹:۴۱</span><span className="status-icons">▮ ▮ ▰</span></div>;
-}
-
 function Header({ title, subtitle, compact = false, onAction }) {
   return <header className={`app-header ${compact ? 'compact' : ''}`}>
-    <StatusBar />
-    <img className="brand-logo" src={`${import.meta.env.BASE_URL}brand-logo-v3.png`} alt="با پارکینگ" />
-    {compact && <button className="header-action" aria-label="بازگشت" onClick={onAction}><Icon name="back" /></button>}
-    <div className="header-copy"><h1>{title}</h1><p>{subtitle}</p></div>
+    <div className="header-topline">
+      <img className="brand-logo" src={`${import.meta.env.BASE_URL}brand-logo-v3.png`} alt="با پارکینگ" />
+      <span className="header-tag"><SparklesIcon aria-hidden="true"/> توقفی ساده‌تر</span>
+    </div>
+    {compact && <button className="header-action" aria-label="بازگشت به خانه" onClick={onAction}><Icon name="back" /></button>}
+    <div className="header-copy">
+      <span className="header-greeting"><i/> {compact ? 'فضای شخصی شما' : 'شروع یک توقف بهتر'}</span>
+      <h1>{title}</h1>
+      <p>{subtitle}</p>
+    </div>
   </header>;
 }
 
-function BottomNav({ active = 'home', onHome, onHistory }) {
+function BottomNav({ active = 'home', onHome, onHistory, onProfile }) {
   return <nav className="bottom-nav" aria-label="ناوبری اصلی">
     <button className={active === 'home' ? 'selected' : ''} onClick={onHome} aria-label="خانه"><Icon name="home"/><span>خانه</span></button>
     <button className={active === 'history' ? 'selected' : ''} onClick={onHistory} aria-label="سوابق پارک"><Icon name="receipt"/><span>سوابق</span></button>
     <button><Icon name="card"/><span>پرداخت</span></button>
-    <button><Icon name="user"/><span>پروفایل</span></button>
+    <button className={active === 'profile' ? 'selected' : ''} onClick={onProfile} aria-label="پروفایل"><Icon name="user"/><span>پروفایل</span></button>
     <div className="home-indicator" />
   </nav>;
 }
 
-function Home({ onRent, onFind, onHistory }) {
+function Home({ onRent, onFind, onHistory, onProfile }) {
   return <>
     <Header title="سلام، خوش آمدید" subtitle="برای شروع، یکی از خدمات را انتخاب کنید" />
     <main className="home-content">
@@ -83,7 +86,7 @@ function Home({ onRent, onFind, onHistory }) {
         </button>
       </div>
     </main>
-    <BottomNav onHome={() => {}} onHistory={onHistory} />
+    <BottomNav onHome={() => {}} onHistory={onHistory} onProfile={onProfile} />
   </>;
 }
 
@@ -96,6 +99,7 @@ function currentPage() {
   if (path === '/rent') return 'rent';
   if (path === '/find') return 'find';
   if (path === '/history') return 'history';
+  if (path === '/profile') return 'profile';
   if (path === '/app') return 'home';
   return 'landing';
 }
@@ -108,11 +112,11 @@ export default function App() {
     return () => window.removeEventListener('popstate', syncPage);
   }, []);
   function navigate(nextPage) {
-    const route = nextPage === 'rent' ? '/rent' : nextPage === 'find' ? '/find' : nextPage === 'history' ? '/history' : nextPage === 'home' ? '/app' : '/';
+    const route = nextPage === 'rent' ? '/rent' : nextPage === 'find' ? '/find' : nextPage === 'history' ? '/history' : nextPage === 'profile' ? '/profile' : nextPage === 'home' ? '/app' : '/';
     window.history.pushState({}, '', `${import.meta.env.BASE_URL}#${route}`);
     setPage(nextPage);
   }
-  useEffect(() => { document.title = page === 'landing' ? 'باپارکینگ | پارک کردن، به همین راحتی' : page === 'rent' ? 'اجاره پارکینگ | باپارکینگ' : page === 'find' ? 'پیدا کردن پارکینگ | باپارکینگ' : page === 'history' ? 'سوابق پارک | باپارکینگ' : 'باپارکینگ'; }, [page]);
+  useEffect(() => { document.title = page === 'landing' ? 'باپارکینگ | پارک کردن، به همین راحتی' : page === 'rent' ? 'اجاره پارکینگ | باپارکینگ' : page === 'find' ? 'پیدا کردن پارکینگ | باپارکینگ' : page === 'history' ? 'سوابق پارک | باپارکینگ' : page === 'profile' ? 'پروفایل | باپارکینگ' : 'باپارکینگ'; }, [page]);
   if (page === 'landing') return <LandingPage onOpenApp={() => navigate('home')} onRent={() => navigate('rent')} />;
-  return <div className="app-shell">{page === 'home' ? <Home onRent={() => navigate('rent')} onFind={() => navigate('find')} onHistory={() => navigate('history')} /> : page === 'rent' ? <RentPage onBack={() => navigate('home')} /> : page === 'find' ? <FindPage onBack={() => navigate('home')} /> : <><Header compact title="سوابق پارک" subtitle="رزروها و جزئیات پارک‌های شما" onAction={() => navigate('home')} /><HistoryPage /><BottomNav active="history" onHome={() => navigate('home')} onHistory={() => navigate('history')} /></>}</div>;
+  return <div className="app-shell">{page === 'home' ? <Home onRent={() => navigate('rent')} onFind={() => navigate('find')} onHistory={() => navigate('history')} onProfile={() => navigate('profile')} /> : page === 'rent' ? <RentPage onBack={() => navigate('home')} /> : page === 'find' ? <FindPage onBack={() => navigate('home')} /> : page === 'history' ? <><Header compact title="سوابق پارک" subtitle="رزروها و جزئیات پارک‌های شما" onAction={() => navigate('home')} /><HistoryPage /><BottomNav active="history" onHome={() => navigate('home')} onHistory={() => navigate('history')} onProfile={() => navigate('profile')} /></> : <><Header compact title="پروفایل من" subtitle="اطلاعات حساب و خودروهای شما" onAction={() => navigate('home')} /><ProfilePage /><BottomNav active="profile" onHome={() => navigate('home')} onHistory={() => navigate('history')} onProfile={() => navigate('profile')} /></>}</div>;
 }
